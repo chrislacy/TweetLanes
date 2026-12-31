@@ -102,6 +102,11 @@ class BaseLaneActivity extends FragmentActivity implements
         return (App) getApplication();
     }
 
+    void finishWithoutLanes() {
+        super.onCreate(null);
+        finish();
+    }
+
     /*
      * (non-Javadoc)
      *
