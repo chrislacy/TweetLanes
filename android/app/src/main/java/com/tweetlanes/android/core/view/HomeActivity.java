@@ -120,6 +120,10 @@ public class HomeActivity extends BaseLaneActivity {
     protected void onCreate(Bundle savedInstanceState) {
 
         AccountDescriptor account = getApp().getCurrentAccount();
+        if (account == null) {
+            finishWithoutLanes();
+            return;
+        }
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
@@ -180,15 +184,6 @@ public class HomeActivity extends BaseLaneActivity {
         }
 
         super.onCreate(savedInstanceState);
-
-        // Attempt at fixing a crash found in HomeActivity
-        if (account == null) {
-            Toast.makeText(getApplicationContext(),
-                    "No cached account found, restarting",
-                    Constant.DEFAULT_TOAST_DISPLAY_TIME).show();
-            restartApp();
-            return;
-        }
 
         ActionBar actionBar = getActionBar();
         actionBar.setDisplayUseLogoEnabled(true);
